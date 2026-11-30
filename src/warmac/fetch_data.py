@@ -46,7 +46,7 @@ HTTP_ERROR_DICT = {
 
 API_ROOT = "https://api.warframe.market/v2/"
 
-SCHEMA_TO_URL = {
+SCHEMA_TO_URL: Mapping[type[schema.OrderResponse | schema.ItemResponse], str] = {
     schema.OrderResponse: "orders/item/",
     schema.ItemResponse: "item/",
 }
