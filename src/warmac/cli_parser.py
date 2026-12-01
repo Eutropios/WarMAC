@@ -26,7 +26,7 @@ import contextlib
 import re
 import shutil
 import sys
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, override
 
 import shtab
 
@@ -92,6 +92,7 @@ class CustomHelpFormat(argparse.RawDescriptionHelpFormatter):
             metavar = self._format_args(action, default)
             return f"{option_string} {metavar}"
 
+    @override
     def _format_action(self, action: argparse.Action) -> str:
         """Remove command metavar tuple.
 
@@ -113,6 +114,7 @@ class CustomHelpFormat(argparse.RawDescriptionHelpFormatter):
             result = f"{'':{self._current_indent}}{result.lstrip()}"
         return result
 
+    @override
     def _iter_indented_subactions(
         self,
         action: argparse.Action,
@@ -174,6 +176,7 @@ def str_to_int_bounds_check(inp_val: str, min_val: int, max_val: int) -> int:
 class WarMACParser(argparse.ArgumentParser):
     """Extend argparse.ArgumentParser to reimplement method."""
 
+    @override
     def error(self, message: str) -> NoReturn:
         """Modify content of error message printed to stderr.
 
@@ -486,11 +489,8 @@ def create_parser() -> WarMACParser:
             "Print shell completion script for desired shell. One of "
             "[bash, zsh, tcsh, fish, powershell]."
         ),
+        metavar="<shell>",
     )
-
-    for action in parser._actions:
-        if "--completions" in action.option_strings:
-            action.metavar = "<shell>"
 
     return parser
 
@@ -522,7 +522,7 @@ def handle_input(args: Sequence[str] | None = None) -> argparse.Namespace:
 
     # If function is called with nothing and only "warmac" is called,
     # or if an empty list is passed in with handle_input
-    if (not args and len(sys.argv) == 1) or args == []:
+    if (args is None and len(sys.argv) == 1) or args == []:
         parser.print_help(sys.stdout)
         sys.exit(2)
 

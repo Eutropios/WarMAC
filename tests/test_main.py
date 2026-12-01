@@ -68,8 +68,8 @@ class TestFixHttpHeaders:
 
 
 class TestProcessCliCommand:
-    @staticmethod
     @pytest.fixture
+    @staticmethod
     def mock_dependencies(
         mocker: Mock,
     ) -> tuple[MagicMock, MagicMock, dt.datetime]:
@@ -88,6 +88,8 @@ class TestProcessCliCommand:
         mock_subcommand_handler = mocker.patch.object(
             average, "process_data", return_value="mocked output data"
         )
+
+        assert isinstance(mock_subcommand_handler, MagicMock)
 
         # We're defining our own dictionary here because mock gets pissy
         mock_dispatch = {"average": mock_subcommand_handler}

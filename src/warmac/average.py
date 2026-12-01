@@ -30,13 +30,14 @@ from warmac import errors, fetch_data, schema
 
 if TYPE_CHECKING:
     import argparse
-    from collections.abc import Callable, Mapping, Sequence
+    from collections.abc import Callable, Iterable, Mapping, Sequence
     from typing import Literal, Self
 
     AverageType = Literal["geometric", "mean", "median", "mode"]
+    AverageFn = Callable[[Iterable[float]], float]
 
 
-AVERAGE_FUNCTIONS: Mapping[AverageType, Callable[[Sequence[int]], float]] = {
+AVERAGE_FUNCTIONS: dict[AverageType, AverageFn] = {
     "geometric": statistics.geometric_mean,
     "mean": statistics.mean,
     "median": statistics.median,
@@ -126,7 +127,8 @@ def calculate_average(
     """
     if not plat_list:
         raise errors.NoListingsFoundError from None
-    return round(float(AVERAGE_FUNCTIONS[statistic](plat_list)), ndigits)
+    fn = AVERAGE_FUNCTIONS[statistic]
+    return round(float(fn(plat_list)), ndigits)
 
 
 def in_time_range(
@@ -290,7 +292,7 @@ def format_output(stat: float, plat_list: Sequence[int], args: AverageNamespace)
     # {value:{width}.{precision}}
     if not args.detailed_report:
         return str(stat)
-    statistic = AVERAGE_FUNCTIONS[args.statistic].__name__.replace("_", " ").title()
+    statistic = args.statistic.title()
     item_name = args.item.title().replace("_", " ").replace(" And ", " & ")
     max_list = max(plat_list)
     min_list = min(plat_list)
