@@ -1,4 +1,4 @@
-"""Errors used within warmac.
+"""Errors used within WarMAC.
 
 -----------------------------------------------------------------------
 

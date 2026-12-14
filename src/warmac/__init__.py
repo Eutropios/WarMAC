@@ -17,7 +17,7 @@ General Public License for more details.
 
 You should have received a copy of the GNU General Public License along
 with this program.  If not, see <https://www.gnu.org/licenses/>.
-"""
+"""  # ruff: ignore[docstring-summary-without-terminal-punctuation]
 
 from warmac import average, cli_parser, fetch_data, main, schema, version
 

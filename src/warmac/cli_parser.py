@@ -1,4 +1,4 @@
-"""Command line interface logic for warmac.
+"""Command line interface logic for WarMAC.
 
 -----------------------------------------------------------------------
 
@@ -80,7 +80,7 @@ class CustomHelpFormat(argparse.RawDescriptionHelpFormatter):
 
             Returns:
                 Appropriately formatted string.
-            """  # ruff: ignore[missing-blank-line-after-summary]
+            """  # ruff: ignore[incorrect-blank-line-after-docstring-summary]
             # if option_string is None or if nargs is 0
             if not action.option_strings or action.nargs == 0:
                 # Return super's invocation
