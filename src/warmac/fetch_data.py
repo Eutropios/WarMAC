@@ -78,7 +78,7 @@ def http_code_check(status_code: int) -> None:  # noqa: DOC503
             status code is not 200.
         UnknownError: Raised as fallback if HTTP status code is not in
             HTTP_ERROR_DICT.
-    """  # ruff: ignore[docstring-extraneous-exception] # noqa: DOC503
+    """  # ruff: ignore[extraneous-docstring-exception] # noqa: DOC503
     if status_code == 200:  # ruff: ignore[magic-value-comparison]
         return
     if err := HTTP_ERROR_DICT.get(status_code):
@@ -107,7 +107,7 @@ def get_page(url: str, http_headers: Mapping[str, str]) -> urllib3.BaseHTTPRespo
             status code is not 200.
         UnknownError: Raised as fallback if HTTP status code is not in
             HTTP_ERROR_DICT.
-    """  # ruff: ignore[docstring-extraneous-exception] # noqa: DOC502
+    """  # ruff: ignore[extraneous-docstring-exception] # noqa: DOC502
     page = urllib3.request("GET", url, headers=http_headers, timeout=5)
     http_code_check(page.status)
     return page

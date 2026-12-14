@@ -59,7 +59,14 @@
     "pytest-cov>=7.1",
     "pytest-mock>=3.14"
   ]
-  typeChecking = ["msgspec", "mypy", "pytest", "pytest-mock", "ty", "urllib3>=2.0.4"]
+  typeChecking = [
+    "msgspec>=0.22",
+    "mypy>=2.4",
+    "pytest",
+    "pytest-mock",
+    "ty>=1.0",
+    "urllib3>=2.0.4"
+  ]
 
 [build-system]
   requires      = ["uv_build>=0.11.21"]
@@ -184,16 +191,19 @@
 
 [tool.ruff.lint.per-file-ignores]
   "docs/conf.py"             = ["implicit-namespace-package"]
-  "**/__init__.py"           = ["missing-terminal-punctuation", "missing-required-import"]
+  "**/__init__.py"           = ["missing-required-import"]
   "**/__main__.py"           = ["missing-required-import"]
   "src/warmac/cli_parser.py" = ["private-member-access"]
-  "src/warmac/errors.py"     = ["missing-blank-line-after-summary", "new-line-after-last-paragraph"]
+  "src/warmac/errors.py"     = [
+    "incorrect-blank-line-after-docstring-summary",
+    "missing-newline-after-last-docstring-paragraph"
+  ]
   "tests/**.py"              = [
     "assert",
-    "docstring-missing-returns",
-    "missing-blank-line-after-summary",
-    "too-many-arguments",
-    "too-many-positional-arguments",
+    "missing-docstring-returns-section",
+    "incorrect-blank-line-after-docstring-summary",
+    "too-many-parameters",
+    "too-many-positional-parameters",
     "undocumented-public-class"
   ]
   # *IMPORTANT* - A dirty hack in cli_parser.py uses private components

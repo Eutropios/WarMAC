@@ -13,7 +13,7 @@ General Public License for more details.
 
 You should have received a copy of the GNU General Public License along
 with this program.  If not, see <https://www.gnu.org/licenses/>.
-"""
+"""  # ruff: ignore[docstring-summary-without-terminal-punctuation]
 
 from tests import test_average, test_cli_parser, test_fetch_data, test_main
 
