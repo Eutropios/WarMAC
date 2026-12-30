@@ -62,6 +62,7 @@
   typeChecking = [
     "msgspec>=0.22",
     "mypy>=2.4",
+    "pyrefly",
     "pytest",
     "pytest-mock",
     "ty>=1.0",
@@ -118,6 +119,18 @@
   ignore-special-dunder-class-attributes  = false
   ignore-underscore-only-class-attributes = false
   style                                   = "google"
+
+[tool.pyrefly]
+  preset           = "strict"
+  python-version   = "3.14"
+  project-includes = ["tests", "src"]
+  search-path      = ["."]
+
+[[tool.pyrefly.sub-config]]
+  matches = "tests/**"
+
+[tool.pyrefly.sub-config.errors]
+  open-unpacking = "ignore"  # remove this when 3.14 EOL
 
 [tool.pyright]
   include          = ["src", "tests"]
