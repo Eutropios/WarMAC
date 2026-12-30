@@ -67,6 +67,8 @@ class CustomHelpFormat(argparse.RawDescriptionHelpFormatter):
 
     if (3, 11) <= sys.version_info < (3, 13):  # pragma: no cover
         # NOTE: when 3.12 EOL, remove this method entirely
+
+        @override
         def _format_action_invocation(self, action: argparse.Action) -> str:
             """Remove second metavar for options with both short and
             long forms.
